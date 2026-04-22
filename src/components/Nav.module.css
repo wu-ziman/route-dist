@@ -1,0 +1,31 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* 保持整体居中 */
+  gap: 30px; /* 控制时间和链接之间的距离 */
+  padding: 10px 0;
+}
+
+/* 🔥 时间的样式，让它和导航链接风格统一 */
+.navTime {
+  color: #fff; /* 适配你的深色背景图 */
+  font-size: 15px;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5); /* 文字阴影，避免看不清 */
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.nav a:hover {
+  color: #3498db;
+}
+
+.active {
+  color: #3498db !important;
+  font-weight: bold;
+}

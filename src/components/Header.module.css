@@ -1,0 +1,95 @@
+.header {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  padding: 50px 20px 30px; /* 底部内边距加大，给导航留位置 */
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: background-image 0.4s ease;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  z-index: 0;
+}
+
+.header > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* WELCOME!! 样式 */
+.welcome {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 4px 8px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* 👇 Header底部导航栏（小字样式） */
+.headerNav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3); /* 顶部分割线 */
+}
+
+.headerNav a {
+  font-size: 0.95rem; /* 小字 */
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.headerNav a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.themeButton {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 15px;
+}
+
+.themeButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+  .welcome {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+  }
+  .headerNav {
+    gap: 20px;
+  }
+  .headerNav a {
+    font-size: 0.9rem;
+  }
+}
+/* 时间样式 */
+.navTime {
+  color: white;
+  margin-right: 15px;
+  font-size: 15px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}

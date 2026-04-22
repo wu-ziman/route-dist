@@ -1,0 +1,46 @@
+/* 整体页面布局：使用 CSS Grid 实现经典的三行两列结构（移动端适配） */
+.pageLayout {
+  display: grid;
+  /* 默认（桌面端）布局：
+     行1: header
+     行2: nav
+     行3: main + aside
+     行4: footer
+     列：左侧侧边栏 300px，右侧主内容 1fr
+  */
+
+  grid-template-columns: 300px 1fr;    /* 👈 只改这一行！侧边栏左，内容右 */
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "nav nav"
+    "sidebar main"                      /* 👈 只改这一行！sidebar 放左边 */
+    "footer footer";
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* 通过 grid-area 将各组件放置到对应区域 */
+:global(header) { grid-area: header; } 
+:global(nav) { grid-area: nav; }
+:global(main) { grid-area: main; }
+:global(aside) { grid-area: sidebar; }
+:global(footer) { grid-area: footer; }
+
+/* 响应式：当屏幕宽度小于 768px 时，改为单列布局 */
+@media (max-width: 768px) {
+  .pageLayout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "nav"
+      "sidebar"
+      "main"
+      "footer";
+    gap: 15px;
+    padding: 15px;
+  }
+}
